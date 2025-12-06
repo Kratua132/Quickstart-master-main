@@ -22,6 +22,7 @@ public class Intake {
     public void run(double power) {
         intakeMotor.set(power);
     }
+    public void stop() {intakeMotor.stopMotor();}
 
     public static Intake getInstance(HardwareMap hardwareMap) {
         if (instance == null) {
@@ -30,7 +31,7 @@ public class Intake {
         return instance;
     }
 
-    public Intake getInstance() {
+    public static Intake getInstance() {
         if (instance == null) {
             throw new IllegalStateException("error");
         }

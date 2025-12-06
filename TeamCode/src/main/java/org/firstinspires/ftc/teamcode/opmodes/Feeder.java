@@ -34,7 +34,7 @@ public class Feeder {
         return instance;
     }
 
-    public Feeder getInstance() {
+    public static Feeder getInstance() {
         if (instance == null) {
             throw new IllegalStateException("error");
         }

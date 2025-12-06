@@ -84,93 +84,118 @@ public abstract class testAuto extends OpMode {
 
     public void autonomousPathUpdate() {
         switch (pathState) {
+            // start scoring preload, prepare the flywheel
             case 0:
                 follower.followPath(scorePreload);
+                flywheel.shootAuto();
                 setPathState(1);
                 break;
+
+            // At scoring point, fire the preload
+            // ( feed the ball into the prepared flywheel )
             case 1:
-
-            /* You could check for
-            - Follower State: "if(!follower.isBusy()) {}"
-            - Time: "if(pathTimer.getElapsedTimeSeconds() > 1) {}"
-            - Robot Position: "if(follower.getPose().getX() > 36) {}"
-            */
-
-                /* This case checks the robot's position and will wait until the robot position is close (1 inch away) from the scorePose's position */
                 if(!follower.isBusy()) {
-                    /* Score Preload */
+                    feeder.run(0.8);
+                    actionTimer.resetTimer();
 
-                    /* Since this is a pathChain, we can have Pedro hold the end point while we are grabbing the sample */
                     follower.followPath(grabPickup1,true);
                     setPathState(2);
                 }
                 break;
-            case 2:
-                /* This case checks the robot's position and will wait until the robot position is close (1 inch away) from the pickup1Pose's position */
-                if(!follower.isBusy()) {
-                    /* Grab Sample */
 
-                    /* Since this is a pathChain, we can have Pedro hold the end point while we are scoring the sample */
+            // wait feeder done -> intake first ball set -> go score1 pose;
+            case 2:
+                if (actionTimer.getElapsedTimeSeconds() > 0.5){
+                    feeder.stop();
+                    intake.run(1.0);
+
                     follower.followPath(scorePickup1,true);
                     setPathState(3);
                 }
                 break;
-            case 3:
-                /* This case checks the robot's position and will wait until the robot position is close (1 inch away) from the scorePose's position */
-                if(!follower.isBusy()) {
-                    /* Score Sample */
 
-                    /* Since this is a pathChain, we can have Pedro hold the end point while we are grabbing the sample */
+            // score first ball set, prepare for pickup2
+            case 3:
+                if(!follower.isBusy()) {
+
+                    feeder.run(0.8);
+                    intake.stop();
+
+                    actionTimer.resetTimer();
                     follower.followPath(preparePickup2,true);
                     setPathState(4);
                 }
                 break;
-            case 4:
-                /* This case checks the robot's position and will wait until the robot position is close (1 inch away) from the pickup2Pose's position */
-                if(!follower.isBusy()) {
-                    /* Grab Sample */
 
-                    /* Since this is a pathChain, we can have Pedro hold the end point while we are scoring the sample */
+            // pickup2
+            case 4:
+                if(!follower.isBusy()) {
+
+                    flywheel.stop();
+                    intake.run(1.0);
+
                     follower.followPath(grabPickup2,true);
                     setPathState(5);
                 }
                 break;
-            case 5:
-                /* This case checks the robot's position and will wait until the robot position is close (1 inch away) from the scorePose's position */
-                if(!follower.isBusy()) {
-                    /* Score Sample */
 
-                    /* Since this is a pathChain, we can have Pedro hold the end point while we are grabbing the sample */
+            // pickup2 -> scorePose
+            case 5:
+                if(!follower.isBusy()) {
+
+                    intake.stop();
+                    flywheel.shootAuto();
+
                     follower.followPath(scorePickup2,true);
                     setPathState(6);
                 }
                 break;
-            case 6:
-                /* This case checks the robot's position and will wait until the robot position is close (1 inch away) from the pickup3Pose's position */
-                if(!follower.isBusy()) {
-                    /* Grab Sample */
 
-                    /* Since this is a pathChain, we can have Pedro hold the end point while we are scoring the sample */
+            // score2 -> prepare for pickup3;
+            case 6:
+                if(!follower.isBusy()) {
+
+                    feeder.run(0.8);
+                    actionTimer.resetTimer();
+
                     follower.followPath(preparePickup3, true);
                     setPathState(7);
                 }
                 break;
+
+            // pickup3
             case 7:
-                if(!follower.isBusy()) {
+                if(actionTimer.getElapsedTimeSeconds() > 0.5) {
+                    feeder.stop();
+                    flywheel.stop();
+                    intake.run(1.0);
                     follower.followPath(grabPickup3, true);
                     setPathState(8);
                 }
+                break;
+
+            // pickup3 -> scorePose
             case 8:
                 if(!follower.isBusy()) {
+
+                    intake.stop();
+                    flywheel.shootAuto();
+
                     follower.followPath(scorePickup3, true);
                     setPathState(9);
                 }
+                break;
+
+            // Finished
             case 9:
-                /* This case checks the robot's position and will wait until the robot position is close (1 inch away) from the scorePose's position */
                 if(!follower.isBusy()) {
-                    /* Set the state to a Case we won't use or define, so it just stops running an new paths */
+                    feeder.run(0.8);
+                    actionTimer.resetTimer();
                     setPathState(-1);
                 }
+                break;
+
+            case -1:
                 break;
         }
     }
@@ -208,6 +233,7 @@ public abstract class testAuto extends OpMode {
         intake.init();
         feeder.init();
         pathTimer = new Timer();
+        actionTimer = new Timer();
         opmodeTimer = new Timer();
         opmodeTimer.resetTimer();
 
