@@ -3,17 +3,24 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+
 @TeleOp(name = "TeleMain")
 public class Tele extends OpMode {
     Drive drive;
-//    flyWheel flywheel;
+    Feeder feeder;
+    Intake intake;
+    flyWheel flywheel;
 
     @Override
     public void init() {
         drive = Drive.getInstance(hardwareMap, gamepad1);
+//        feeder = Feeder.getInstance(hardwareMap);
+//        intake = Intake.getInstance(hardwareMap);
 //        flywheel = flyWheel.getInstance(hardwareMap, gamepad1);
 
         drive.init();
+//        feeder.init();
+//        intake.init();
 //        flywheel.init();
 
     }
@@ -26,6 +33,8 @@ public class Tele extends OpMode {
     @Override
     public void loop() {
         drive.loop();
-//        flywheel.loop();
+//        telemetry.addData("veloc", flywheel.curvelo);
+//        telemetry.addData("pow", flywheel.power);
+//        telemetry.update();
     }
 }

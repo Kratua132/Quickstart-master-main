@@ -62,7 +62,7 @@ public class Drive {
                 -gamepad1.right_stick_x * 0.5,
                 true
         );
-        if (gamepad1.share) {
+        if (gamepad1.y) {
             resetHeading();
         }
 

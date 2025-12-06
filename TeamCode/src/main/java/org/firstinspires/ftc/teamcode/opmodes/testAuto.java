@@ -14,6 +14,10 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 @Autonomous(name = "test Auto", group = "tests")
 public abstract class testAuto extends OpMode {
 
+    Feeder feeder;
+    flyWheel flywheel;
+    Intake intake;
+
     private Follower follower;
     private Timer pathTimer, actionTimer, opmodeTimer;
     private int pathState = 0;
@@ -196,6 +200,13 @@ public abstract class testAuto extends OpMode {
     /** This method is called once at the init of the OpMode. **/
     @Override
     public void init() {
+        flywheel = flyWheel.getInstance(hardwareMap, gamepad1);
+        feeder = Feeder.getInstance(hardwareMap);
+        intake = Intake.getInstance(hardwareMap);
+
+        flywheel.init();
+        intake.init();
+        feeder.init();
         pathTimer = new Timer();
         opmodeTimer = new Timer();
         opmodeTimer.resetTimer();
