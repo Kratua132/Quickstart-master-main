@@ -10,8 +10,12 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Intake {
     private static Intake instance;
     private MotorEx intakeMotor1;
+    private Servo Feeder;
     private Gamepad gamepad1;
     private boolean intakeOn = false;
+    private boolean FeederOn = false;
+    private boolean prevB = false;
+
     private boolean prevLB = false;
 
     public final HardwareMap hardwareMap;
@@ -26,7 +30,7 @@ public class Intake {
 
     public void init() {
         intakeMotor1 = new MotorEx(hardwareMap, "intakeMotor1");
-
+        Feeder = hardwareMap.get(Servo.class, "Feeder");
 //        intakeMotor.setInverted(true);
     }
 
@@ -34,12 +38,23 @@ public class Intake {
         if (gamepad1.left_bumper && !prevLB) {
             intakeOn = !intakeOn;
         }
+        if (gamepad1.b && !prevB) {
+            FeederOn = !FeederOn;
+
+        }
+        prevB = gamepad1.b;
         prevLB = gamepad1.left_bumper;
 
         if (intakeOn) {
             intakeMotor1.set(1);
         } else {
             intakeMotor1.set(0);
+        }
+
+        if (FeederOn) {
+            Feeder.setPosition(1);
+        } else {
+            Feeder.setPosition(0);
         }
     }
     public void run(double power) {
