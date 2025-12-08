@@ -1,36 +1,52 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import android.provider.Settings;
+
+import com.arcrobotics.ftclib.controller.PIDFController;
 import com.arcrobotics.ftclib.hardware.motors.MotorEx;
+import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
+import com.bylazar.graph.GraphPluginConfig;
+
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+@Configurable
 public class flyWheel {
 
     private static flyWheel instance;
 
-    // Target velocity
-    public static final double TARGET_VELOCITY = 1500;
+    public static double TARGET_VELOCITY = -1000;
 
-    // Hardware
-    public MotorEx flywheel;
+    public static double Kp = 0.1;
+    public static double Ki = 0.0;
+    public static double Kd = 0.0;
+    public static double Kf = 0.01;
 
-    // PIDF controller (your custom)
-    private Controller controller;
 
-    // Inputs
+    DcMotorEx flywheel;
+    public Controller controller = new Controller(
+            Kp,
+            Ki,
+            Kd,
+            Kf,
+            0,
+            5
+    );
+
+//    private Controller controller;
+
     private final HardwareMap hardwareMap;
     private final Gamepad gamepad1;
 
-    // State
     private boolean shooterOn = false;
     private boolean prevRB = false;
 
-    // Telemetry
     public TelemetryManager telemetryM;
-
-    // Measured
     public double curvelo;
     public double power;
 
@@ -40,26 +56,21 @@ public class flyWheel {
     }
 
     public void init() {
-        flywheel = new MotorEx(hardwareMap, "flywheel");
+        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+        flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
+        flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        controller = new Controller(
-                0.1,    // Kp
-                0.0,    // Ki
-                0.05,   // Kd
-                0.01,   // Kf
-                1.0,    // baseSpeed
-                0       // errorTolerance
-        );
 
         telemetryM = PanelsTelemetry.INSTANCE.getTelemetry();
     }
 
     public void shootAuto() {
-        flywheel.set(1);
+        flywheel.setPower(-1);
     }
 
     public void stop() {
-        flywheel.stopMotor();
+        flywheel.setPower(0);
     }
 
     public void loop() {
@@ -73,13 +84,15 @@ public class flyWheel {
 
         if (shooterOn) {
             power = controller.Calculate(TARGET_VELOCITY, curvelo);
-            flywheel.set(-power);
+            flywheel.setPower(power);
         } else {
-            flywheel.stopMotor();
+            flywheel.setPower(0);
         }
 
-        telemetryM.debug("curvelo", curvelo);
-        telemetryM.debug("shooterOn", shooterOn);
+
+        telemetryM.addData("curvelo", curvelo);
+        telemetryM.addData("Target Vel", TARGET_VELOCITY);
+        telemetryM.addData("shooterOn", shooterOn);
         telemetryM.update();
     }
 

@@ -20,15 +20,15 @@ import com.qualcomm.robotcore.hardware.PIDCoefficients;
 
 public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
-            .mass(6.5)
-            .forwardZeroPowerAcceleration(-42.233538015420116)
-            .lateralZeroPowerAcceleration(-114.49997897772923)
-            .translationalPIDFCoefficients(new PIDFCoefficients(0.15, 0, 0.002, 0.004))
-            .headingPIDFCoefficients(new PIDFCoefficients(1.5, 0, 0.02, 0.03))
-            .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.02, 0, 0.00001, 0.6, 0.03))
+            .mass(7)
+            .forwardZeroPowerAcceleration(-112.26554700003054)
+            .lateralZeroPowerAcceleration(-63.27113898312176)
+            .translationalPIDFCoefficients(new PIDFCoefficients(0.3, 0, 0.032, 0.005))
+            .headingPIDFCoefficients(new PIDFCoefficients(0.35, 0.15, 0.12, 0.05))
+            .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.02, 0, 0.004, 0.6, 0.01))
             .centripetalScaling(0.0003);
 
-    public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1, 1);
+    public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 0.8, 1);
 
     public static MecanumConstants driveConstants = new MecanumConstants()
             .maxPower(1)
@@ -40,8 +40,8 @@ public class Constants {
             .leftRearMotorDirection(DcMotorEx.Direction.FORWARD)
             .rightFrontMotorDirection(DcMotorEx.Direction.REVERSE)
             .rightRearMotorDirection(DcMotorEx.Direction.REVERSE)
-            .xVelocity(17.59207030327661)
-            .yVelocity(39.94684955104993);
+            .xVelocity(65.72007442247113)
+            .yVelocity(49.17777491456734);
 
     public static ThreeWheelIMUConstants localizerConstants = new ThreeWheelIMUConstants()
             .forwardTicksToInches(0.00296830299772)
@@ -53,8 +53,8 @@ public class Constants {
             .leftEncoder_HardwareMapName("Back_Right")
             .rightEncoder_HardwareMapName("Front_Right")
             .strafeEncoder_HardwareMapName("Back_Left")
-            .leftEncoderDirection(Encoder.REVERSE)
-            .rightEncoderDirection(Encoder.FORWARD)
+            .leftEncoderDirection(Encoder.FORWARD)
+            .rightEncoderDirection(Encoder.REVERSE)
             .strafeEncoderDirection(Encoder.REVERSE)
             .IMU_HardwareMapName("imu")
             .IMU_Orientation(new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.RIGHT, RevHubOrientationOnRobot.UsbFacingDirection.FORWARD));

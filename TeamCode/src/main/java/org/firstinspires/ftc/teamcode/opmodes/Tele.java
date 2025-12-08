@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 @TeleOp(name = "TeleMain")
 public class Tele extends OpMode {
     Drive drive;
-    Feeder feeder;
+//    Feeder feeder;
     Intake intake;
     flyWheel flywheel;
 
@@ -15,13 +15,13 @@ public class Tele extends OpMode {
     public void init() {
         drive = Drive.getInstance(hardwareMap, gamepad1);
 //        feeder = Feeder.getInstance(hardwareMap);
-//        intake = Intake.getInstance(hardwareMap);
-//        flywheel = flyWheel.getInstance(hardwareMap, gamepad1);
+        intake = Intake.getInstance(hardwareMap, gamepad1);
+        flywheel = flyWheel.getInstance(hardwareMap, gamepad1);
 
         drive.init();
 //        feeder.init();
-//        intake.init();
-//        flywheel.init();
+        intake.init();
+        flywheel.init();
 
     }
 
@@ -33,8 +33,11 @@ public class Tele extends OpMode {
     @Override
     public void loop() {
         drive.loop();
-//        telemetry.addData("veloc", flywheel.curvelo);
-//        telemetry.addData("pow", flywheel.power);
-//        telemetry.update();
+        flywheel.loop();
+        intake.loop();
+        telemetry.addData("veloc", flywheel.curvelo);
+        telemetry.addData("Target velo", flywheel.TARGET_VELOCITY);
+        telemetry.addData("pow", flywheel.power);
+        telemetry.update();
     }
 }

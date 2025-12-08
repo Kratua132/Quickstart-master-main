@@ -8,10 +8,13 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 @TeleOp(name = "testshooter")
 public class shooter extends LinearOpMode {
+
+    private boolean shooterOn = false;
+    private boolean prevRB = false;
     public int velocity = 400;
 
     public double power = 0;
-    public Controller controller = new Controller(0, 0, 0, 0, 0, 1);
+    public Controller controller = new Controller(0.1, 0, 0, 0.01, 0, 1);
     DcMotorEx flywheel;
 
     @Override
@@ -23,6 +26,12 @@ public class shooter extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
+
+            if (gamepad1.left_bumper && !prevRB) {
+                shooterOn = !shooterOn;
+            }
+            prevRB = gamepad1.left_bumper;
+
             if (gamepad1.a) {
                 velocity += 50;
                 sleep(300);

@@ -1,32 +1,59 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.arcrobotics.ftclib.hardware.motors.Motor;
 import com.arcrobotics.ftclib.hardware.motors.MotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 public class Intake {
     private static Intake instance;
-    private MotorEx intakeMotor;
+    private MotorEx intakeMotor1;
+    private Gamepad gamepad1;
+    private boolean intakeOn = false;
+    private boolean prevLB = false;
+
     public final HardwareMap hardwareMap;
 
-    public Intake(HardwareMap hardwareMap) {
+    public Intake(HardwareMap hardwareMap, Gamepad gamepad1) {
+
+        this.gamepad1 = gamepad1;
+
         this.hardwareMap = hardwareMap;
     }
 
 
     public void init() {
-        intakeMotor = new MotorEx(hardwareMap, "intakeMotor");
+        intakeMotor1 = new MotorEx(hardwareMap, "intakeMotor1");
 
-//        feedMotor.setInverted(true);
+//        intakeMotor.setInverted(true);
     }
 
+    public void loop() {
+        if (gamepad1.left_bumper && !prevLB) {
+            intakeOn = !intakeOn;
+        }
+        prevLB = gamepad1.left_bumper;
+
+        if (intakeOn) {
+            intakeMotor1.set(1);
+        } else {
+            intakeMotor1.set(0);
+        }
+    }
     public void run(double power) {
-        intakeMotor.set(power);
-    }
-    public void stop() {intakeMotor.stopMotor();}
+        intakeMotor1.set(power);
 
-    public static Intake getInstance(HardwareMap hardwareMap) {
+    }
+    public void stop() {
+        intakeMotor1.stopMotor();
+
+    }
+
+    public static Intake getInstance(HardwareMap hardwareMap, Gamepad gamepad1) {
         if (instance == null) {
-            instance = new Intake(hardwareMap);
+            instance = new Intake(hardwareMap, gamepad1);
         }
         return instance;
     }
