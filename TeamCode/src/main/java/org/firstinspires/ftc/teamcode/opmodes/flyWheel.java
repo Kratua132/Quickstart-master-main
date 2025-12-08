@@ -66,7 +66,7 @@ public class flyWheel {
     }
 
     public void shootAuto() {
-        flywheel.setPower(-1);
+        flywheel.setVelocity(-1000);
     }
 
     public void stop() {
